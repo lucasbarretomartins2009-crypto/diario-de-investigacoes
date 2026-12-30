@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diário Paranormal</title>
+<meta name="claude:search" content="Um diário investigativo digital com aparência de livro antigo. Permite criar e editar páginas, inserir fotos e documentos, desenhar e fazer backup.">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header id="topo" hidden><span id="nomeDiario"></span><details class="menu" id="menuNova"><summary>+ Nova página</summary><div></div></details><button data-a="indice">Índice</button>
+<details class="menu"><summary aria-label="Configurações">⚙</summary><div><button data-a="biblioteca">Biblioteca</button><button data-a="capa">Fechar o diário</button><button data-a="config">Editar dados</button><button data-a="exportar">Exportar este diário</button><button data-a="exportarTodos">Exportar todos</button><button data-a="importar">Importar backup</button></div></details>
+<span id="status" role="status"></span></header>
+<div id="ferramentas" class="flutua" hidden>
+ <button data-c="bold" aria-label="Negrito"><b>N</b></button><button data-c="italic" aria-label="Itálico"><i>I</i></button><button data-c="underline" aria-label="Sublinhado"><u>S</u></button>
+ <select id="tamanho" aria-label="Tamanho"><option value="3">Normal</option><option value="2">Pequeno</option><option value="5">Grande</option></select><input id="cor" type="color" value="#2b1a10" aria-label="Cor do texto">
+ <button data-c="justifyLeft" aria-label="Alinhar à esquerda">⇤</button><button data-c="justifyCenter" aria-label="Centralizar">↔</button><button data-c="justifyRight" aria-label="Alinhar à direita">⇥</button>
+ <button data-c="formatBlock" data-v="h3">Título</button><button data-a="imagem">Foto</button><button data-a="documento">Anexo</button>
+</div>
+<div id="desenho" class="flutua" hidden><input id="corDesenho" type="color" value="#5e1410" aria-label="Cor do traço"><button data-a="limpar">Apagar desenho</button><button data-a="desenhar">Concluir</button></div>
+<main>
+ <section id="biblioteca" hidden><h1>Biblioteca de Diários</h1><p><button data-a="criar">+ Criar novo diário</button> <button data-a="importar">Importar backup</button></p><p id="vazio" hidden>A estante está vazia. Crie o primeiro diário.</p><div id="estante"></div></section>
+ <button id="capa" hidden></button>
+ <div id="livro" hidden><button class="lado" data-a="voltar" aria-label="Página anterior">‹</button><div id="paginas"></div><button class="lado" data-a="avancar" aria-label="Próxima página">›</button></div>
+</main>
+<dialog id="dConfig"><form>
+ <h2>Abrir um novo arquivo</h2>
+ <label>Nome do diário<input name="nome" required></label><label>Investigador<input name="investigador" required></label>
+ <label>Título na etiqueta (opcional)<input name="titulo" maxlength="40"></label><label>Número ou identificação<input name="num" maxlength="30"></label><label>Subtítulo<input name="sub"></label>
+ <label>Data de criação<input name="data" type="date" required></label>
+ <button type="button" id="salvarConfig">Salvar diário</button> <button type="button" onclick="this.closest('dialog').close()">Cancelar</button></form></dialog>
+<dialog id="dIndice"><h2>Índice</h2><ol></ol><button onclick="this.closest('dialog').close()">Fechar</button></dialog>
+<dialog id="dLivro"><button id="destaque" class="livrocapa"></button><p>Toque na capa para abrir</p><button id="renomear">Renomear</button> <button id="apagar">Excluir</button> <button onclick="this.closest('dialog').close()">Guardar na estante</button></dialog>
+<input type="file" id="arquivo" hidden>
+<dialog id="dNome"><label>Novo nome do diário<input id="novoNome" maxlength="40"></label><button id="okNome">Renomear</button> <button onclick="this.closest('dialog').close()">Cancelar</button></dialog>
+<dialog id="dAviso"><p></p><button id="sim">Confirmar</button> <button id="nao">Cancelar</button></dialog>
+<script src="pages/diary.js"></script><script src="pages/evidence.js"></script><script src="pages/people.js"></script><script src="pages/investigation.js"></script>
+<script src="script.js"></script></body></html>
